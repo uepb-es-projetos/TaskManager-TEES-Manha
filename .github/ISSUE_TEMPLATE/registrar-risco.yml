@@ -1,0 +1,117 @@
+name: Cadastrar Novo Risco
+description: Formulário para cadastrar os riscos do projeto da equipe.
+title: "[Risco] "
+labels: ["risco"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Cadastro de Riscos do Projeto
+        **Disciplina:** Tópicos Especiais de Engenharia de Software I (Turma da Manhã)
+        Preencha os campos abaixo com base no planejamento, backlog e protótipo da equipe.
+
+        ### Chance de acontecer (Probabilidade)
+        - **10% (Muito baixa)**: A equipe domina o assunto e quase não há chance de dar errado.
+        - **30% (Baixa)**: Podem surgir pequenas dúvidas, mas a equipe resolve facilmente.
+        - **50% (Média)**: A equipe tem incertezas sobre a tecnologia ou como implementar.
+        - **70% (Alta)**: Tarefa difícil, tecnologia pouco conhecida ou depende de serviços externos.
+        - **90% (Muito alta)**: É quase certeza de que vai dar problema se nada for planejado antes.
+
+        ### Gravidade para o projeto (Impacto)
+        - **Muito Baixo**: Ajuste simples e rápido, sem atrapalhar o andamento do projeto.
+        - **Baixo**: Afeta apenas detalhes visuais ou funções secundárias do sistema.
+        - **Moderado**: Atrasa uma função importante ou gera retrabalho para a equipe.
+        - **Alto**: Prejudica uma parte essencial do sistema ou compromete a data de entrega.
+        - **Muito Alto**: Impede o funcionamento do sistema ou inviabiliza a entrega do projeto.
+
+        ### Exemplo de Preenchimento
+        - **Risco**: Inconsistência na concorrência de horários do agendamento
+        - **Causa e consequência**: Dois clientes tentando agendar o mesmo horário simultaneamente. Pode gerar duplo agendamento e constrangimento no atendimento.
+        - **Probabilidade**: 50%
+        - **Impacto**: Alto
+        - **Justificativa**: A equipe ainda está modelando a lógica de bloqueio de horários no backend (50%). Conflitos de agenda quebram a proposta de valor do sistema (Alto).
+        - **Ação preventiva**: Implementar verificação transacional com lock otimista/pessimista no banco de dados e testes de concorrência.
+        - **Responsável**: Desenvolvedor Backend
+
+  - type: dropdown
+    id: equipe
+    attributes:
+      label: Equipe
+      description: Selecione a equipe do projeto.
+      options:
+        - E1 - Agendamento de Barbearia
+    validations:
+      required: true
+
+  - type: textarea
+    id: risco
+    attributes:
+      label: Risco (O que pode dar errado)
+      description: Diga de forma simples o que pode dar errado.
+      placeholder: "Exemplo: Inconsistência na concorrência de agendamentos simultâneos"
+    validations:
+      required: true
+
+  - type: textarea
+    id: causa_consequencia
+    attributes:
+      label: Causa e consequência
+      description: Por que isso pode acontecer e qual o problema se acontecer?
+      placeholder: "Exemplo: Dois clientes reservando o mesmo horário ao mesmo tempo pode causar sobreposição de clientes na barbearia."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: probabilidade
+    attributes:
+      label: Probabilidade (Chance de acontecer)
+      description: Escolha a chance estimada de acontecer.
+      options:
+        - 10%
+        - 30%
+        - 50%
+        - 70%
+        - 90%
+    validations:
+      required: true
+
+  - type: dropdown
+    id: impacto
+    attributes:
+      label: Impacto (Gravidade para o projeto)
+      description: Se acontecer, o quanto atrapalha o projeto?
+      options:
+        - Muito Baixo
+        - Baixo
+        - Moderado
+        - Alto
+        - Muito Alto
+    validations:
+      required: true
+
+  - type: textarea
+    id: justificativa
+    attributes:
+      label: Justificativa da escolha
+      description: Explique brevemente o motivo da escolha de probabilidade e impacto.
+      placeholder: "Exemplo: Operação em tempo real requer validação no banco de dados para evitar conflito de horários."
+    validations:
+      required: true
+
+  - type: textarea
+    id: resposta
+    attributes:
+      label: Ação preventiva / Resposta ao risco
+      description: O que a equipe planeja fazer para evitar o problema ou diminuir o impacto.
+      placeholder: "Exemplo: Criar validação de conflito de horário no backend com status provisório durante a seleção."
+    validations:
+      required: true
+
+  - type: input
+    id: responsavel
+    attributes:
+      label: Responsável pelo acompanhamento
+      description: Nome ou função de quem vai acompanhar esse risco.
+      placeholder: "Exemplo: Nilton Junior / Rafael Borja / João Kleber"
+    validations:
+      required: true

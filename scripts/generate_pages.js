@@ -23,17 +23,16 @@ const REPO_CONFIG = {
   "examples": {
     "E1": [
       {
-        "code": "R1",
+        "code": "EX1",
         "teamKey": "E1",
-        "risco": "Inconsistência na concorrência de agendamentos simultâneos",
-        "causaConsequencia": "Dois clientes tentando reservar o mesmo horário ao mesmo tempo pode causar sobreposição de clientes na barbearia.",
+        "risco": "Dois clientes conseguirem agendar o mesmo barbeiro no mesmo horário",
+        "causaConsequencia": "Sem conferir no back-end se o horário ainda está livre antes de salvar, podem ocorrer agendamentos duplicados.",
         "probabilidade": "50%",
         "impacto": "Alto",
         "nivel": "Alto",
-        "resposta": "Implementar verificação transacional com lock de horário no backend durante o checkout da reserva.",
-        "responsavel": "Nilton Junior e Rafael Borja (Backend)",
-        "isExample": true,
-        "createdAt": "2026-11-25T10:00:00Z"
+        "resposta": "Verificar a disponibilidade do horário no servidor antes de confirmar a reserva e testar com duas abas abertas.",
+        "responsavel": "Nilton Junior (PO) e João Kleber (Qualidade)",
+        "isExample": true
       }
     ]
   }
